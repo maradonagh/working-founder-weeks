@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working Founder Weeks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a3e;
+            --secondary: #6B46C1;
+            --accent: #FF6B35;
+            --accent-light: #FFB84D;
+            --dark-bg: #0f0f1e;
+            --light-text: #FFFFFF;
+            --gray-light: #E0E0E0;
+            --gray-mid: #999999;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* HEADER */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 40px;
+            background: rgba(15, 15, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn-nav {
+            padding: 10px 28px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* BUTTONS */
+        .btn-primary, .btn-secondary {
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 60px rgba(255, 107, 53, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 107, 53, 0.1);
+            transform: translateY(-4px);
+        }
+
+        /* HERO */
+        .hero {
+            margin-top: 80px;
+            padding: 120px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(107, 70, 193, 0.2) 0%, rgba(107, 70, 193, 0) 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--gray-light);
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+
+        .hero .tagline {
+            font-size: 18px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .info-box {
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(107, 70, 193, 0.1);
+            border-radius: 8px;
+            border-left: 3px solid var(--accent);
+        }
+
+        .info-box p {
+            font-size: 14px;
+            color: var(--gray-light);
+            line-height: 1.8;
+            margin: 0;
+        }
+
+        .info-box strong {
+            color: var(--accent);
+        }
+
+        /* SECTION STYLES */
+        .section-tag {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 56px;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+            margin-bottom: 60px;
+        }
+
+        /* PROBLEMS SECTION */
+        .problems {
+            padding: 120px 40px;
+            background: var(--primary);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, rgba(107, 70, 193, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 40px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(107, 70, 193, 0.2) 0%, rgba(255, 107, 53, 0.15) 100%);
+        }
+
+        .problem-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .problem-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .problem-card p {
+            font-size: 15px;
+            color: var(--gray-light);
+            line-height: 1.7;
+        }
+
+        /* SOLUTION SECTION */
+        .solution {
+            padding: 120px 40px;
+            background: var(--dark-bg);
+        }
+
+        .offering {
+            margin-bottom: 100px;
+            padding-bottom: 100px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .offering:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .offering-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .offering h3 {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .offering p {
+            font-size: 16px;
+            color: var(--gray-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .offering-cards {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .offering-card {
+            background: rgba(107, 70, 193, 0.1);
+            border: 1px solid rgba(107, 70, 193, 0.3);
+            padding: 28px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .offering-card:hover {
+            background: rgba(107, 70, 193, 0.2);
+            border-color: var(--accent);
+            transform: translateX(8px);
+        }
+
+        .offering-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--accent);
+        }
+
+        .offering-card p {
+            font-size: 14px;
+            color: var(--gray-light);
+            margin: 0;
+        }
+
+        /* TRIPS SECTION */
+        .trips {
+            padding: 120px 40px;
+            background: var(--primary);
+        }
+
+        .trips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+
+        .trip-card {
+            background: rgba(255, 107, 53, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 40px;
+            border-radius: 12px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .trip-card:hover {
+            background: rgba(255, 107, 53, 0.15);
+            border-color: var(--accent);
+            transform: translateY(-8px);
+        }
+
+        .trip-emoji {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .trip-card:hover .trip-emoji {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .trip-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .trip-card p {
+            font-size: 15px;
+            color: var(--gray-light);
+            line-height: 1.7;
+        }
+
+        .trips-note {
+            padding: 40px;
+            background: rgba(107, 70, 193, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .trips-note p {
+            font-size: 14px;
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        /* PRICING SECTION */
+        .pricing {
+            padding: 120px 40px;
+            background: var(--dark-bg);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .pricing-card {
+            background: linear-gradient(135deg, rgba(107, 70, 193, 0.1) 0%, rgba(255, 107, 53, 0.05) 100%);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            padding: 40px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .pricing-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .price {
+            font-size: 40px;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .price-period {
+            font-size: 14px;
+            color: var(--gray-mid);
+            margin-bottom: 24px;
+        }
+
+        .pricing-list {
+            list-style: none;
+        }
+
+        .pricing-list li {
+            font-size: 14px;
+            color: var(--gray-light);
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-list li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-list li:before {
+            content: "✓ ";
+            color: var(--accent);
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        /* CTA SECTION */
+        .cta {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, var(--secondary) 0%, #8B5CF6 100%);
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 52px;
+            font-weight: 900;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+
+        /* FORM SECTION */
+        .form-section {
+            padding: 120px 40px;
+            background: var(--primary);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .form-header h2 {
+            font-size: 48px;
+            font-weight: 900;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+
+        .form-header p {
+            font-size: 16px;
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 16px;
+            background: rgba(107, 70, 193, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 8px;
+            color: var(--light-text);
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: var(--gray-mid);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: rgba(107, 70, 193, 0.2);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--primary);
+            padding: 60px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            color: var(--accent);
+        }
+
+        .footer-section a {
+            display: block;
+            font-size: 14px;
+            color: var(--gray-light);
+            text-decoration: none;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 40px;
+            text-align: center;
+            color: var(--gray-mid);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header { padding: 16px 20px; }
+            nav { gap: 20px; }
+            .hero h1 { font-size: 42px; }
+            .section-title { font-size: 36px; }
+            .offering-grid { grid-template-columns: 1fr; gap: 40px; }
+            .hero, .problems, .solution, .trips, .pricing, .cta, .form-section {
+                padding: 60px 20px;
+            }
+            .container { padding: 0 20px; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">WFW</div>
+            <nav>
+                <a href="#why">Why</a>
+                <a href="#trips">Trips 2026</a>
+                <a href="#pricing">Pricing</a>
+                <button class="btn-nav" onclick="document.getElementById('apply').scrollIntoView({behavior: 'smooth'})">Apply</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>You chose entrepreneurship for <span>autonomy</span></h1>
+            <p>Let's actually live that.</p>
+            <p style="font-size: 18px; margin-bottom: 24px;">A founder community + quarterly working weeks in beautiful places.</p>
+            <div class="tagline">Build with your people. Adventure included.</div>
+            
+            <div class="cta-group">
+                <button class="btn-primary" onclick="document.getElementById('apply').scrollIntoView({behavior: 'smooth'})">Apply Now</button>
+                <button class="btn-secondary" onclick="document.getElementById('why').scrollIntoView({behavior: 'smooth'})">Learn More</button>
+            </div>
+
+            <div class="info-box">
+                <p><strong>Start here:</strong> Join the community for €60/month. Get monthly dinners, mentorship, and local activities. Then join any Working Founder Week that fits your schedule (€2,800-3,800 for 2-3 weeks).</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEMS -->
+    <section class="problems" id="why">
+        <div class="container">
+            <div class="section-tag">Why This Exists</div>
+            <h2 class="section-title">You're tired of <span style="color: var(--accent);">trading</span> your life for your business</h2>
+
+            <div class="problems-grid">
+                <div class="problem-card reveal">
+                    <div class="problem-icon">😤</div>
+                    <h3>Accelerators Burn You Out</h3>
+                    <p>Great curriculum. But you leave exhausted, not energized. And you could've learned the same from peers.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">🪑</div>
+                    <h3>Coworking is Static</h3>
+                    <p>Same desk. Same faces. No real connection. Transaction masquerading as community.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">⏸️</div>
+                    <h3>Retreats Pause Your Business</h3>
+                    <p>You step away to reset. But you're anxious the whole time about what's happening at your company.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">🗻</div>
+                    <h3>No Time for Adventure</h3>
+                    <p>You tell yourself you'll travel when you sell. The problem: you probably won't.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">😶</div>
+                    <h3>You're Building Alone</h3>
+                    <p>The founders who get it—who want to build AND live—are impossible to find.</p>
+                </div>
+                <div class="problem-card reveal">
+                    <div class="problem-icon">💬</div>
+                    <h3>Real Mentorship is Rare</h3>
+                    <p>Advice is everywhere. Real guidance from experienced founders who actually care? That's scarce.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section class="solution">
+        <div class="container">
+            <div class="section-tag">Our Answer</div>
+            <h2 class="section-title">Two things. Both matter.</h2>
+
+            <!-- COMMUNITY -->
+            <div class="offering">
+                <div class="offering-grid">
+                    <div>
+                        <h3>The Community</h3>
+                        <p style="font-size: 16px; margin-bottom: 16px;">Ongoing. Local. Your people.</p>
+                        <p>Monthly founder dinners in your city. Tech talks from founders who've navigated funding, hiring, and growth. Direct mentorship access. Founder directory. Local adventures every month: hikes, runs, swims, yoga, padel tennis.</p>
+                    </div>
+                    <div class="offering-cards">
+                        <div class="offering-card reveal">
+                            <h4>🍽️ Monthly Dinners</h4>
+                            <p>Chef meals. Real founders. Real conversations. No pitching.</p>
+                        </div>
+                        <div class="offering-card reveal">
+                            <h4>💬 Tech Talks</h4>
+                            <p>Funding mechanisms. Go-to-market strategies. Hiring lessons. From people who've done it.</p>
+                        </div>
+                        <div class="offering-card reveal">
+                            <h4>🤝 Mentorship</h4>
+                            <p>Direct access to experienced founders. Your challenges. Their insights.</p>
+                        </div>
+                        <div class="offering-card reveal">
+                            <h4>🏃 Local Adventures</h4>
+                            <p>Monthly group hikes, runs, swims, yoga, padel matches. Movement + real connection.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKING WEEKS -->
+            <div class="offering">
+                <div class="offering-grid">
+                    <div>
+                        <h3>Working Founder <span style="color: var(--accent);">Weeks</span></h3>
+                        <p style="font-size: 16px; margin-bottom: 16px;">Quarterly. Destination-based. Build + adventure.</p>
+                        <p>2-3 week trips to beautiful places around the world. You work on your business. We handle accommodation, chef meals, co-working space, activities. Fitness, movement, adventure, good eating. Everything organized so you can focus on shipping.</p>
+                    </div>
+                    <div class="offering-cards">
+                        <div class="offering-card reveal">
+                            <h4>🏠 Accommodation</h4>
+                            <p>Beautiful houses with co-working space, fast WiFi, everything you need to ship.</p>
+                        </div>
+                        <div class="offering-card reveal">
+                            <h4>🍽️ Chef Meals</h4>
+                            <p>3x daily. Local, healthy, delicious. You fuel well, you work well.</p>
+                        </div>
+                        <div class="offering-card reveal">
+                            <h4>🗻 Adventure Built In</h4>
+                            <p>Surf, ski, hike, scuba, kitesurfing. Activities determined by location.</p>
+                        </div>
+                        <div class="offering-card reveal">
+                            <h4>💪 Fitness & Wellness</h4>
+                            <p>Daily movement: yoga, breathwork, cold plunges, group training.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRIPS -->
+    <section class="trips" id="trips">
+        <div class="container">
+            <div class="section-tag">Upcoming 2026</div>
+            <h2 class="section-title">Where we're going</h2>
+
+            <div class="trips-grid">
+                <div class="trip-card reveal">
+                    <div class="trip-emoji">⛷️</div>
+                    <h3>February: Austria</h3>
+                    <p><strong>2 weeks</strong> in the Austrian Alps. Ski days. Cozy mountain co-working. Chef meals. Cold plunges. Evening dinners by the fire.</p>
+                </div>
+                <div class="trip-card reveal">
+                    <div class="trip-emoji">🏃</div>
+                    <h3>April: Lisbon</h3>
+                    <p><strong>3 weeks</strong> in Lisbon. Coastal runs. Swimming in the Atlantic. Food-focused dinners. Fitness, wellness, movement. Work from beautiful terraces.</p>
+                </div>
+                <div class="trip-card reveal">
+                    <div class="trip-emoji">🏄</div>
+                    <h3>June: Sri Lanka</h3>
+                    <p><strong>3 weeks</strong> on the south coast. Surf and kitesurfing. Scuba diving. Ayurvedic wellness. Jungle co-working. Incredible food.</p>
+                </div>
+            </div>
+
+            <div class="trips-note">
+                <p><strong>More locations in planning:</strong> Iceland (hiking + wellness), Greece (sailing + culture), Mexico (beach + fitness), Bali (wellness + adventure)</p>
+                <p style="margin-top: 12px; font-size: 13px;">Locations rotate by season. You pick which trip fits your business cycle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-tag">Pricing</div>
+            <h2 class="section-title">What it costs</h2>
+
+            <div class="pricing-grid">
+                <div class="pricing-card reveal">
+                    <h3>The Community</h3>
+                    <div class="price">€60</div>
+                    <div class="price-period">per month</div>
+                    <ul class="pricing-list">
+                        <li>Monthly founder dinners (chef meals)</li>
+                        <li>Tech talks from experienced founders</li>
+                        <li>Mentorship access</li>
+                        <li>Founder directory</li>
+                        <li>Local adventures (hikes, runs, yoga, padel)</li>
+                    </ul>
+                </div>
+
+                <div class="pricing-card reveal">
+                    <h3>Working Founder Weeks</h3>
+                    <div class="price">€2,800–3,800</div>
+                    <div class="price-period">per trip (2-3 weeks)</div>
+                    <ul class="pricing-list">
+                        <li>Beautiful accommodation</li>
+                        <li>Chef meals (3x daily)</li>
+                        <li>Co-working space + fast WiFi</li>
+                        <li>Adventure activities (location-specific)</li>
+                        <li>Daily fitness + wellness programs</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to build with your people?</h2>
+            <p>Start with the community. Join a Working Founder Week whenever it fits your schedule.</p>
+            <button class="btn-primary" onclick="document.getElementById('apply').scrollIntoView({behavior: 'smooth'})">Apply Now</button>
+        </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="form-section" id="apply">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Join the community</h2>
+                <p>Apply to join. Start with monthly dinners, mentorship, and local activities. Join Working Founder Weeks whenever they fit your schedule.</p>
+            </div>
+
+            <form action="https://formspree.io/f/mdkyylbk" method="POST">
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text" id="name" name="name" placeholder="What should we call you?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@company.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="building">What are you building?</label>
+                    <input type="text" id="building" name="building" placeholder="Company/project + what it does" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="why">Why does this resonate with you?</label>
+                    <textarea id="why" name="why" placeholder="Why building alongside other founders + adventure matters to you..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="reference">Know anyone in our network? (optional)</label>
+                    <input type="text" id="reference" name="reference" placeholder="Their name">
+                </div>
+
+                <button type="submit" class="btn-submit">Apply Now</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Working Founder Weeks</h3>
+                <p style="font-size: 14px; color: var(--gray-light); line-height: 1.8;">A founder community + quarterly working weeks. Build with your people. Adventure included.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Links</h3>
+                <a href="#why">Why</a>
+                <a href="#trips">Trips 2026</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#apply">Apply</a>
+            </div>
+            <div class="footer-section">
+                <h3>Get In Touch</h3>
+                <a href="mailto:donagh@ailtir.ai">hello@workingfounderweeks.com</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Working Founder Weeks. Building together.</p>
+        </div>
+    </footer>
+
+    <script>
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(reveal => observer.observe(reveal));
+    </script>
+</body>
+</html>
